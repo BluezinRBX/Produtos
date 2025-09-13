@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Produtos - Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Produtos • Dashboard</h1>
+      <div id="user-area"></div>
+    </header>
+
+    <main id="app">
+      <section id="auth-section">
+        <div class="card">
+          <h2>Entrar</h2>
+          <form id="login-form">
+            <input name="username" placeholder="Usuário" required />
+            <input name="password" type="password" placeholder="Senha" required />
+            <button type="submit">Entrar</button>
+          </form>
+          <hr />
+          <h3>ou criar conta</h3>
+          <form id="register-form">
+            <input name="username" placeholder="Usuario novo" required />
+            <input name="password" type="password" placeholder="Senha" required />
+            <button type="submit">Registrar</button>
+          </form>
+          <p id="auth-msg" class="msg"></p>
+        </div>
+      </section>
+
+      <section id="dashboard-section" class="hidden">
+        <div class="top-row">
+          <div>
+            <input id="search-input" placeholder="Pesquisar produto por nome..." />
+            <button id="search-btn">Pesquisar</button>
+            <button id="clear-search">Limpar</button>
+          </div>
+          <div>
+            <button id="btn-report">Relatório</button>
+            <button id="btn-logout">Sair</button>
+          </div>
+        </div>
+
+        <div class="columns">
+          <div class="col">
+            <div class="card">
+              <h2>Adicionar / Editar Produto</h2>
+              <form id="product-form">
+                <input id="prod-id" type="hidden" />
+                <input id="prod-name" placeholder="Nome do produto" required />
+                <input id="prod-cost" placeholder="Preço de custo" type="number" step="0.01" required />
+                <input id="prod-price" placeholder="Preço de venda" type="number" step="0.01" required />
+                <div class="form-row">
+                  <button type="submit">Salvar</button>
+                  <button id="cancel-edit" type="button" class="secondary">Cancelar</button>
+                </div>
+              </form>
+              <p id="product-msg" class="msg"></p>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card">
+              <h2>Resultados da Pesquisa</h2>
+              <div id="search-results">Sem pesquisa ainda.</div>
+            </div>
+
+            <div class="card">
+              <h2>Relatório de Produtos</h2>
+              <div id="report-list">Carregue relatório.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>App simples — desenvolva conforme suas necessidades.</small>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
